@@ -70,6 +70,8 @@ pnpm typecheck
 
 ## 分发与上架
 
+**官方上架（管理员）**：
+
 1. 提交本仓库，记录 commit SHA。
 2. `dsh workbench publish bundle --dry-run` 预览后正式执行（需要
    `YIJUFANG_ADMIN_TOKEN`），上架 `ung220z` workbench + `ung220z.core` 模块
@@ -78,6 +80,16 @@ pnpm typecheck
    （`git` + commit SHA + `path: packages/bundle`）登记进
    `GET /api/market/workbench/index.json`；CosmosBot 工作台商店据此列出
    「未安装/可购买」卡片，安装/卸载/升级走 plugin-manager 原语。
+
+**第三方自助上架**：`POST /api/market/workbench/publish`（登录即可，
+handler 内校验个人实名）。请求体 `{workbench, modules, packages}`，
+upsert 语义与 `dsh workbench publish` 一致：
+
+- `publisher: "yijufang"` 官方位仅管理员/超管（role≥10）可写，其余一律 403；
+- 非官方发布者的 `publisher` 归一化为 `user:<id>`，`owner_user_id` 记属主，
+  其他用户不能接管或改名；平台存量行（owner=0）同样不可被冒名；
+- 第三方模块强制 `free` 定价（price=0），计费由管理员后台再配；
+- `packages` 行复用索引格式的严格校验，写入后即进入公开 index.json。
 
 本地开发安装：
 
