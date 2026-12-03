@@ -1,0 +1,45 @@
+{
+  "name": "@deepseek-ai/dsh-typert-protocol",
+  "description": "Vendored Typert Remote protocol (compiled into the api bundle; required so the Typert analyzer recognizes Remote surfaces)",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./remote-info": {
+      "types": "./lib/types/remote-info.d.ts",
+      "default": "./lib/types/remote-info.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib/**/*.js", "lib/**/*.d.ts", "lib/**/*.map", "src"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsdown",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "node -e \"require('fs').rmSync('lib',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-brand": "0.2.3-alpha.3",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0-alpha.2",
+    "@deepseek-ai/dsh-error": "0.2.3-alpha.3"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0-alpha.2",
+    "@deepseek-ai/dsh-brand": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-error": "0.2.3-alpha.3",
+    "zod": "4.6.6"
+  }
+}

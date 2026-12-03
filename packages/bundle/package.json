@@ -1,0 +1,35 @@
+{
+  "name": "@isozone/dsh-workbench-ung220z-bundle",
+  "description": "YijuFang official workbench: ONT (光猫) credential extraction — UNG220Z plus ZTE/FiberHome/Huawei/HSAN firmwares",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "package.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "workbench": {
+      "key": "ung220z",
+      "entitlement": "yijufang",
+      "modules": [
+        "ung220z.core"
+      ],
+      "publisher": "yijufang",
+      "display": {
+        "title": "光猫工作台",
+        "description": "提取光猫（ONT）Web/Telnet/PPPoE/WiFi 凭据，支持中兴、烽火、华为、九联多厂商。"
+      }
+    }
+  },
+  "dependencies": {
+    "@isozone/dsh-workbench-ung220z": "workspace:*",
+    "@isozone/dsh-api-ung220z-controller": "workspace:*",
+    "@isozone/dsh-client-ui-ung220z-workbench": "workspace:*"
+  }
+}

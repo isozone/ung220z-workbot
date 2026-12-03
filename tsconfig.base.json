@@ -1,0 +1,64 @@
+{
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "declaration": true,
+    "sourceMap": true,
+    "declarationMap": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "verbatimModuleSyntax": false,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "types": [
+      "node"
+    ],
+    "jsx": "react-jsx",
+    "composite": true,
+    "incremental": true,
+    "paths": {
+      "@deepseek-ai/dsh-typert-protocol": [
+        "./packages/typert-protocol/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-typert-protocol/*": [
+        "./packages/typert-protocol/src/*"
+      ],
+      "@deepseek-ai/dsh-workbench-kit": [
+        "./vendor/workbench-kit/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-workbench-kit/*": [
+        "./vendor/workbench-kit/src/*"
+      ],
+      "@deepseek-ai/dsh-workbench-entitlement": [
+        "./vendor/workbench-entitlement/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-workbench-entitlement/*": [
+        "./vendor/workbench-entitlement/src/*"
+      ],
+      "@isozone/dsh-workbench-ung220z": [
+        "./packages/host/src/index.ts"
+      ],
+      "@isozone/dsh-workbench-ung220z/*": [
+        "./packages/host/src/*"
+      ],
+      "@isozone/dsh-api-ung220z-controller": [
+        "./packages/api/src/index.ts"
+      ],
+      "@isozone/dsh-api-ung220z-controller/*": [
+        "./packages/api/src/*"
+      ],
+      "@isozone/dsh-client-ui-ung220z-workbench": [
+        "./packages/ui/src/index.ts"
+      ],
+      "@isozone/dsh-client-ui-ung220z-workbench/*": [
+        "./packages/ui/src/*"
+      ]
+    }
+  }
+}

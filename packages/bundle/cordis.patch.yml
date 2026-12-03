@@ -1,0 +1,14 @@
+# Ung220z workbench card bundle patch: Host service, Remote controller, and
+# the Client card/panel. The workbench_ung220z storage-domain route is added
+# programmatically by the Host plugin at open time — patching the
+# storage-domain row here would replace its whole route map and reroute every
+# other workbench's domain.
+- insert:
+    - id: ung220z-workbench
+      name: '@isozone/dsh-workbench-ung220z'
+      config:
+        path: !!js dshHomePath('workbenches', 'ung220z.db')
+    - id: ung220z-workbench-controller
+      name: '@isozone/dsh-api-ung220z-controller'
+    - id: ui-ung220z-workbench
+      name: '@isozone/dsh-client-ui-ung220z-workbench'

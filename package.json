@@ -1,0 +1,22 @@
+{
+  "name": "@isozone/ung220z-workbench-suite",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "build": "pnpm -r --if-present run build",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "clean": "pnpm -r --if-present run clean",
+    "prepare": "pnpm -r --if-present run build"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-client-modules": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-web": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-typert-generator": "0.2.3-alpha.3",
+    "@types/node": "^22.20.1",
+    "lightningcss": "^1.33.0",
+    "tsdown": "^0.22.2",
+    "tsx": "4.23.13",
+    "typescript": "^6.0.3"
+  }
+}
